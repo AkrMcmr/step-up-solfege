@@ -1,0 +1,50 @@
+:root {
+  --bg: #14151b;
+  --surface: #1e2029;
+  --surface-alt: #262936;
+  --border: #33364240;
+  --text: #e7e7ee;
+  --text-dim: #9a9dab;
+  --accent: #7c9cff;
+  --accent-strong: #a6b9ff;
+  --perfect: #58e08a;
+  --good: #8fd6ff;
+  --ok: #ffd166;
+  --miss: #ff6b6b;
+
+  font: 16px/1.5 system-ui, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--text);
+}
