@@ -22,3 +22,30 @@ export interface ScoreSummary {
   score: number
   grade: Grade
 }
+
+export interface PitchSample {
+  onsetIndex: number
+  deltaCents: number | null
+  judgement: Judgement
+}
+
+export interface PitchSummary {
+  totalSamples: number
+  hits: number
+  misses: number
+  perfectCount: number
+  goodCount: number
+  okCount: number
+  averageAbsDeltaCents: number
+  deviationCents: number
+  score: number
+  grade: Grade
+}
+
+export interface DualTaskResult {
+  hand: ScoreSummary
+  voiceRhythm: ScoreSummary
+  voicePitch: PitchSummary
+  overallScore: number
+  overallGrade: Grade
+}

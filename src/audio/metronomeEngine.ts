@@ -14,6 +14,8 @@ export interface MetronomeOptions {
   accentEvery?: number
   /** Decide whether a scored beat (index >= 0) plays a click. Count-in is always audible. */
   isAudible?: (beatIndex: number, totalBeats: number) => boolean
+  /** Overrides the default click sound, e.g. to give hand/voice cues distinct timbres. */
+  renderClick?: (ctx: AudioContext, time: number, beat: { index: number; accent: boolean }) => void
 }
 
 const SCHEDULE_AHEAD_SEC = 0.1
@@ -27,6 +29,7 @@ export class MetronomeEngine {
   private countInBeats: number
   private accentEvery: number
   private isAudible: (beatIndex: number, totalBeats: number) => boolean
+  private renderClick?: (ctx: AudioContext, time: number, beat: { index: number; accent: boolean }) => void
   private beatInterval: number
   private nextBeatIndex: number
   private nextBeatTime = 0
@@ -42,6 +45,7 @@ export class MetronomeEngine {
     this.countInBeats = options.countInBeats ?? 4
     this.accentEvery = options.accentEvery ?? 4
     this.isAudible = options.isAudible ?? (() => true)
+    this.renderClick = options.renderClick
     this.beatInterval = 60 / this.bpm
     this.nextBeatIndex = -this.countInBeats
   }
@@ -83,7 +87,11 @@ export class MetronomeEngine {
       const beat: ScheduledBeat = { index, time: this.nextBeatTime, audible, accent }
 
       if (audible) {
-        this.playClick(beat.time, accent)
+        if (this.renderClick) {
+          this.renderClick(this.ctx, beat.time, { index, accent })
+        } else {
+          this.playClick(beat.time, accent)
+        }
       }
       this.onBeatScheduled?.(beat)
 

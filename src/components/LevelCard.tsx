@@ -1,8 +1,14 @@
-import type { LevelDefinition } from '../levels/levelDefinitions'
 import type { LevelProgress } from '../state/useProgress'
 
+export interface LevelCardLevel {
+  id: string
+  title: string
+  description: string
+  status: 'available' | 'comingSoon'
+}
+
 interface LevelCardProps {
-  level: LevelDefinition
+  level: LevelCardLevel
   unlocked: boolean
   progress?: LevelProgress
   onSelect: () => void

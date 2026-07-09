@@ -33,6 +33,20 @@
   font-size: 14px;
 }
 
+.section-title {
+  font-size: 15px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 20px 0 4px;
+}
+
+.section-hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 0 0 12px;
+}
+
 .level-list {
   display: flex;
   flex-direction: column;
@@ -131,6 +145,17 @@
   padding: 14px 40px;
   font-weight: 700;
   font-size: 16px;
+}
+
+.secondary-button {
+  align-self: center;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 14px;
 }
 
 .training-body {
@@ -244,6 +269,116 @@
 }
 .tally-miss {
   color: var(--miss);
+}
+
+/* Dual-task pattern grid */
+
+.pattern-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 12px;
+}
+
+.pattern-cell {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  transition: transform 0.15s ease-out;
+}
+
+.pattern-cell-hand {
+  background: color-mix(in srgb, var(--accent) 25%, var(--surface-alt));
+}
+
+.pattern-cell-voice {
+  background: color-mix(in srgb, var(--good) 25%, var(--surface-alt));
+}
+
+.pattern-cell-both {
+  background: color-mix(in srgb, var(--ok) 30%, var(--surface-alt));
+}
+
+.pattern-cell.is-current {
+  transform: scale(1.15);
+  border-color: var(--accent-strong);
+}
+
+.dual-feedback-row {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+
+.dual-feedback-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 72px;
+}
+
+.dual-feedback-label {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.feedback-inline {
+  font-weight: 800;
+  font-size: 14px;
+  animation: flash-fade 0.6s ease-out forwards;
+}
+
+.pitch-meter {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.mic-error {
+  color: var(--miss);
+  font-size: 13px;
+  text-align: center;
+}
+
+.dual-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.dual-result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 6px;
+  text-align: center;
+}
+
+.dual-result-card h3 {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 0 0 6px;
+}
+
+.dual-result-score {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.dual-result-detail {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin: 4px 0 0;
 }
 
 /* Result screen */

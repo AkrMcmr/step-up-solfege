@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import { LEVELS } from '../levels/levelDefinitions'
 
 export interface LevelProgress {
   bestScore: number
@@ -42,9 +41,9 @@ export function useProgress() {
   }, [])
 
   const isUnlocked = useCallback(
-    (levelOrder: number) => {
+    (levels: { id: string; order: number }[], levelOrder: number) => {
       if (levelOrder <= 1) return true
-      const previousLevel = LEVELS.find((level) => level.order === levelOrder - 1)
+      const previousLevel = levels.find((level) => level.order === levelOrder - 1)
       if (!previousLevel) return true
       return progress[previousLevel.id]?.cleared ?? false
     },

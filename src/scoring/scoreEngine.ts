@@ -1,17 +1,11 @@
-import type { BeatJudgement, Grade, Judgement, ScoreSummary } from './types'
+import type { BeatJudgement, Judgement, ScoreSummary } from './types'
+import { scoreFromJudgements, toGrade } from './grading'
 
 export const JUDGEMENT_WINDOWS_MS = {
   perfect: 30,
   good: 70,
   ok: 140,
 } as const
-
-const POINTS: Record<Judgement, number> = {
-  perfect: 100,
-  good: 80,
-  ok: 50,
-  miss: 0,
-}
 
 export function classifyDelta(deltaMs: number): Judgement {
   const abs = Math.abs(deltaMs)
@@ -67,14 +61,6 @@ export function matchTapsToBeats(
   return judgements
 }
 
-function toGrade(score: number): Grade {
-  if (score >= 95) return 'S'
-  if (score >= 85) return 'A'
-  if (score >= 70) return 'B'
-  if (score >= 50) return 'C'
-  return 'D'
-}
-
 export function summarize(judgements: BeatJudgement[]): ScoreSummary {
   const totalBeats = judgements.length
   const misses = judgements.filter((j) => j.judgement === 'miss').length
@@ -97,8 +83,7 @@ export function summarize(judgements: BeatJudgement[]): ScoreSummary {
     : 0
   const deviationMs = Math.sqrt(variance)
 
-  const totalPoints = judgements.reduce((sum, j) => sum + POINTS[j.judgement], 0)
-  const score = totalBeats ? Math.round(totalPoints / totalBeats) : 0
+  const score = scoreFromJudgements(judgements.map((j) => j.judgement))
 
   return {
     totalBeats,
